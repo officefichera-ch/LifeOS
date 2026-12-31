@@ -1,0 +1,338 @@
+/* Floating bottom menu and header, designed by the owner inside the app. A file of its own, so that Tailwind does not mix it into @apply. */
+.dock {
+  align-self: center;
+  width: calc(100% - 24px);
+  max-width: 480px;
+  height: 66px;
+  margin: 6px 0 max(10px, calc(env(safe-area-inset-bottom) - 8px));
+  padding: 0 6px;
+  border: 1px solid rgb(var(--line) / var(--line-a));
+  border-radius: 24px;
+  background: linear-gradient(rgb(var(--surface) / .65), rgb(var(--surface) / .65)) padding-box, rgb(var(--bg));
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6);
+}
+.dock-item {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  border-radius: 18px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: rgb(var(--ink-2));
+  transition: color .24s ease-out;
+}
+.dock-item[aria-expanded=true] {
+  color: rgb(var(--ink));
+}
+.dock-item[aria-current=page] {
+  color: rgb(var(--cyan));
+}
+.dock-item:focus-visible {
+  outline-offset: -3px;
+}
+.dock-well {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(54px, 100%);
+  height: 32px;
+}
+.dock-well:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgb(var(--line) / .08);
+  opacity: 0;
+  transition: opacity .24s ease-out;
+}
+.dock-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: rgb(var(--cyan) / .1);
+  pointer-events: none;
+}
+.dock-icon {
+  position: relative;
+  transition: scale .28s cubic-bezier(.2, .7, .2, 1);
+}
+.dock-tone {
+  fill: rgb(var(--cyan) / 0);
+  transition: fill .28s ease-out;
+}
+.dock-item[aria-current=page] .dock-tone {
+  fill: rgb(var(--cyan) / .14);
+}
+@media (hover:hover) and (pointer:fine) {
+  .dock-item:not([aria-current=page]):hover {
+    color: rgb(var(--ink));
+  }
+  .dock-item:not([aria-current=page]):hover .dock-well:before {
+    opacity: 1;
+  }
+  .dock-item:not([aria-current=page]):hover .dock-icon {
+    scale: 1.03;
+  }
+}
+.dock-item:active .dock-icon {
+  scale: .97;
+  transition-duration: .1s;
+}
+[data-still=true] :is(.dock-item, .dock-well:before, .dock-icon, .dock-tone) {
+  transition: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .dock-item,
+  .dock-well:before,
+  .dock-icon,
+  .dock-tone {
+    transition: none;
+  }
+}
+@media not all and (min-width:768px) {
+  .dock-lift {
+    margin-bottom: 20px;
+  }
+}
+.hdr-aura {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 35%, transparent);
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+.hdr-aura:before,
+.hdr-aura:after {
+  content: "";
+  position: absolute;
+  height: 220px;
+  border-radius: 50%;
+  animation: hdr-drift 14s ease-in-out infinite alternate;
+}
+.hdr-aura:before {
+  left: -8%;
+  top: -130px;
+  width: 62%;
+  background:
+    radial-gradient(
+      closest-side,
+      rgb(var(--cyan) / .26),
+      transparent);
+}
+.hdr-aura:after {
+  right: -8%;
+  top: -120px;
+  width: 58%;
+  background:
+    radial-gradient(
+      closest-side,
+      rgb(var(--violet) / .4),
+      transparent);
+  animation-duration: 18s;
+  animation-direction: alternate-reverse;
+}
+.hdr:after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--cyan)),
+      rgb(var(--violet-soft)),
+      transparent) 0 0/34% 100% no-repeat,
+    linear-gradient(
+      90deg,
+      rgb(var(--cyan) / .3),
+      rgb(var(--violet) / .35) 60%,
+      transparent);
+  animation: hdr-sweep 12s ease-in-out infinite alternate;
+}
+.hdr:has(+ .border-y):after {
+  display: none;
+}
+.hdr-title {
+  animation: hdr-rise .6s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.hdr-date {
+  animation: hdr-rise .6s .12s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+.hdr-name {
+  color: transparent;
+  background:
+    linear-gradient(
+      100deg,
+      rgb(var(--cyan-hover)),
+      rgb(var(--cyan)) 30%,
+      rgb(var(--violet-soft)) 75%,
+      rgb(var(--cyan-hover))) 0 0/220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: hdr-shift 10s ease-in-out infinite alternate;
+}
+.hdr-day {
+  font-weight: 600;
+  color: rgb(var(--ink));
+}
+.hdr-sep {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 8px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: rgb(var(--cyan));
+  box-shadow: 0 0 8px 1px rgb(var(--cyan) / .7);
+}
+.hdr-act.hdr-act {
+  isolation: isolate;
+  background: none;
+}
+.hdr-act:before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  border-radius: 13px;
+  border: 1px solid rgb(var(--line) / calc(var(--line-a) + .07));
+  background:
+    linear-gradient(
+      160deg,
+      rgb(var(--raised)),
+      rgb(var(--surface) / .8));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 16px -8px rgba(0, 0, 0, .7);
+  transition: border-color .42s ease-out, box-shadow .42s ease-out;
+}
+.hdr-act[aria-expanded=true] {
+  color: rgb(var(--cyan));
+}
+.hdr-act[aria-expanded=true]:before {
+  border-color: var(--line-active);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 18px -4px rgb(var(--cyan) / .5);
+}
+.hdr-act > span {
+  box-shadow: 0 0 10px rgb(var(--cyan) / .8);
+}
+.hdr-avatar {
+  border-radius: 50%;
+}
+.hdr-avatar:before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      rgb(var(--cyan)),
+      rgb(var(--violet)) 40%,
+      rgb(var(--violet) / .25) 62%,
+      rgb(var(--cyan)));
+  -webkit-mask-image:
+    radial-gradient(
+      closest-side,
+      transparent calc(100% - 2.5px),
+      #000 calc(100% - 2px));
+  mask-image:
+    radial-gradient(
+      closest-side,
+      transparent calc(100% - 2.5px),
+      #000 calc(100% - 2px));
+  animation: hdr-orbit 16s linear infinite;
+}
+.hdr-avatar > * {
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 0 18px -2px rgb(var(--violet) / .65);
+}
+@media (hover:hover) and (pointer:fine) {
+  .hdr-act:hover {
+    color: rgb(var(--cyan));
+  }
+  .hdr-act:hover:before {
+    border-color: var(--line-active);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 18px -4px rgb(var(--cyan) / .5);
+  }
+  .hdr-avatar > * {
+    transition: box-shadow .42s ease-out, filter .42s ease-out;
+  }
+  .hdr-avatar:hover > * {
+    box-shadow: 0 0 22px 0 rgb(var(--cyan) / .55);
+  }
+}
+@keyframes hdr-drift {
+  from {
+    transform: translateX(-5%) scale(.94);
+    opacity: .75;
+  }
+  to {
+    transform: translateX(9%) scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes hdr-sweep {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 100% 0, 0 0;
+  }
+}
+@keyframes hdr-shift {
+  to {
+    background-position: 100% 0;
+  }
+}
+@keyframes hdr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes hdr-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+[data-look=contrast] .hdr-aura {
+  display: none;
+}
+[data-look=contrast] .hdr-name {
+  color: rgb(var(--cyan));
+  background: none;
+  animation: none;
+}
+[data-still=true] :is(.hdr, .hdr-aura):after,
+[data-still=true] :is(.hdr-aura, .hdr-avatar, .hdr-act):before,
+[data-still=true] :is(.hdr-title, .hdr-date, .hdr-name) {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion:reduce) {
+  .hdr:after,
+  .hdr-aura:before,
+  .hdr-aura:after,
+  .hdr-avatar:before,
+  .hdr-act:before,
+  .hdr-title,
+  .hdr-date,
+  .hdr-name {
+    animation: none;
+    transition: none;
+  }
+}

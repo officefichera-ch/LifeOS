@@ -1,0 +1,47 @@
+@import './tokens.css';
+@font-face { font-family: 'Inter Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono Variable'; font-weight: 100 800; font-display: swap; src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2'); }
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply m-0 bg-bg font-sans text-base text-ink antialiased; overflow: hidden; background-image: var(--grad-page); }
+  * { min-width: 0; border-color: rgb(var(--line) / var(--line-a)); }
+  /* Inter Display is the 32pt end of Inter's optical-size axis. */
+  h1, h2, .display { font-variation-settings: 'opsz' 32; letter-spacing: -0.022em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid rgb(var(--cyan)); outline-offset: 2px; }
+  button { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: rgb(var(--cyan) / 0.3); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.3) transparent; }
+  .boot { padding: 40vh 24px 0; text-align: center; color: #aab5c8; }
+}
+@layer components {
+  .field { @apply w-full rounded-control border border-line bg-side px-3 text-base text-ink placeholder:text-ink-3 transition-colors duration-micro hover:border-ink-3 focus-visible:border-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan/30 disabled:cursor-not-allowed disabled:opacity-50; }
+  .glass { @apply border border-line bg-raised/85 shadow-float backdrop-blur-xl; }
+  /* The one card surface of the app. Add .card-hover where the card itself reacts. */
+  .card { @apply rounded-card border border-line bg-surface bg-card shadow-card transition duration-card; }
+  .card-hover { @apply hover:border-ink-3/50 hover:shadow-hover; }
+  .press { @apply transition duration-button ease-out active:scale-[.98]; }
+  /* The coach's sign: a lit sphere in the two accent colours. */
+  .orb { @apply shrink-0 rounded-full; background: radial-gradient(circle at 32% 28%, rgb(255 255 255 / 0.9), rgb(var(--cyan)) 26%, rgb(var(--violet)) 68%, rgb(var(--violet-muted)) 100%); box-shadow: 0 0 24px -4px rgb(var(--violet) / 0.65); }
+  .prose-coach > * + * { @apply mt-3; }
+  .prose-coach ul { @apply list-disc space-y-1 pl-5; }
+  .prose-coach ol { @apply list-decimal space-y-1 pl-5; }
+  .prose-coach h1, .prose-coach h2, .prose-coach h3 { @apply text-base font-semibold; }
+  .prose-coach a { @apply text-cyan underline; }
+  .prose-coach code { @apply rounded-sm bg-bg px-1 font-mono text-sm; }
+  .prose-coach pre { @apply overflow-x-auto rounded-control bg-bg p-3; }
+  .prose-coach table { @apply block overflow-x-auto text-sm; }
+  .prose-coach th, .prose-coach td { @apply border border-line px-2 py-1 text-left; }
+  input[type='range'] { @apply h-11 w-full cursor-pointer appearance-none bg-transparent; }
+  input[type='range']::-webkit-slider-runnable-track { @apply h-2 rounded-full; background: linear-gradient(to right, currentColor var(--fill), rgb(var(--line) / 0.2) var(--fill)); }
+  input[type='range']::-moz-range-track { @apply h-2 rounded-full; background: linear-gradient(to right, currentColor var(--fill), rgb(var(--line) / 0.2) var(--fill)); }
+  input[type='range']::-webkit-slider-thumb { @apply -mt-2 h-6 w-6 appearance-none rounded-full border-4 border-current bg-ink; }
+  input[type='range']::-moz-range-thumb { @apply h-4 w-4 rounded-full border-4 border-current bg-ink; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+[data-still='true'] *, [data-still='true'] *::before, [data-still='true'] *::after { animation: none !important; transition: none !important; }

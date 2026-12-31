@@ -1,0 +1,18 @@
+/* Hover effects the owner added inside the app. A file of its own, so that Tailwind does not mix them into @apply. */
+.transition,.press,.card{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,scale,filter,backdrop-filter}
+@media (hover:hover) and (pointer:fine){
+  button svg.shrink-0,a svg.shrink-0{transition:scale .45s cubic-bezier(.2,.7,.2,1),transform .22s cubic-bezier(.2,.7,.2,1)}
+  button:not(:disabled):hover>svg.shrink-0,a:hover>svg.shrink-0{scale:1.18}
+  .card-hover:hover,button.card:not(:disabled):hover{scale:1.012;border-color:var(--line-active);box-shadow:var(--shadow-hover),0 0 28px -6px rgb(var(--cyan) / .35)}
+  .card-hover:has([aria-expanded=true]){scale:none}
+  .card svg.-rotate-90{transition:filter .5s ease-out}
+  .card:hover svg.-rotate-90{filter:drop-shadow(0 0 6px rgb(var(--cyan) / .55))}
+  [role=progressbar]>*{transition:filter .5s ease-out}
+  .card:hover [role=progressbar]>*{filter:brightness(1.2)}
+  button.transition.rounded-control:not(:disabled):not(.w-full):not(.card):hover{scale:1.04}
+  button.transition.rounded-control.border:not(:disabled):hover{border-color:var(--line-active);box-shadow:0 0 18px -5px rgb(var(--cyan) / .45)}
+  button.transition.rounded-control.border-error\/40:not(:disabled):hover{border-color:rgb(var(--error) / .8);box-shadow:0 0 18px -5px rgb(var(--error) / .45)}
+  .card.card-hover,button.card{transition-duration:.5s}
+  button.transition:not(.card),a.transition:not(.card){transition-duration:.42s}
+  button.transition:not(.card):active,a.transition:not(.card):active,button.card:active{transition-duration:.12s}
+}

@@ -1,0 +1,47 @@
+/* LifeOS design tokens: the single source for colour, type, shape, light and shadow.
+   Colours are RGB channels so Tailwind can apply opacity.
+   A new theme is one more [data-look="…"] block that overrides these names. */
+:root {
+  color-scheme: dark;
+  --bg: 9 15 29;            /* #090F1D main background */
+  --bg-2: 12 20 36;         /* between background and card: sidebar, fields */
+  --surface: 17 28 45;      /* #111C2D card */
+  --raised: 24 36 56;       /* #182438 elevated */
+  --line: 130 160 200;      /* borders, always used with --line-a */
+  --line-a: 0.15;
+  --line-subtle: rgba(130, 160, 200, 0.1);
+  --line-active: rgba(32, 209, 224, 0.45);
+  --cyan: 32 209 224;       /* #20D1E0 primary accent */
+  --cyan-hover: 92 228 238;
+  --cyan-muted: 19 52 70;
+  --violet: 130 101 245;    /* #8265F5 secondary accent: marks and fills, not small text */
+  --violet-soft: 168 152 255;
+  --violet-muted: 38 36 78;
+  --blue: 91 157 255;
+  --success: 54 207 160;
+  --warning: 242 184 91;
+  --error: 244 128 142;
+  --ink: 244 247 252;       /* #F4F7FC */
+  --ink-2: 170 181 200;     /* #AAB5C8 */
+  --ink-3: 116 131 154;     /* #74839A placeholders and decoration */
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  --grad-accent: linear-gradient(100deg, rgb(var(--cyan)), rgb(var(--violet)));
+  --grad-button: linear-gradient(180deg, rgb(var(--cyan-hover)), rgb(var(--cyan)));
+  --grad-card: linear-gradient(165deg, rgb(var(--raised) / 0.75), rgb(var(--surface)) 45%);
+  --grad-active: linear-gradient(90deg, rgb(var(--cyan) / 0.18), rgb(var(--violet) / 0.08));
+  --grad-page: radial-gradient(60rem 30rem at 12% -12%, rgb(var(--cyan) / 0.09), transparent 70%), radial-gradient(56rem 34rem at 100% 0%, rgb(var(--violet) / 0.11), transparent 70%);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 10px 30px -14px rgba(0, 0, 0, 0.6);
+  --shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+  --shadow-float: 0 24px 64px -12px rgba(0, 0, 0, 0.7);
+  --glow-cyan: 0 6px 22px -6px rgb(var(--cyan) / 0.5);
+}
+[data-look='contrast'] {
+  --line-a: 0.45;
+  --line-subtle: rgba(130, 160, 200, 0.35);
+  --line-active: rgba(32, 209, 224, 0.9);
+  --ink-2: 208 217 230;
+  --ink-3: 176 189 208;
+  --grad-page: none;
+}
